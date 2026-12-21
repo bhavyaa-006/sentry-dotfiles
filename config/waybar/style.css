@@ -1,0 +1,229 @@
+@define-color bg #222222;
+@define-color fg #cccccc;
+@define-color fg2 #ffffff;
+@define-color border-active #111111;
+@define-color workspace-bg #363636;
+@define-color hover-bg #333333;
+@define-color transparent rgba(0,0,0,0);
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 700;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    text-shadow: none;
+}
+
+window#waybar {
+    background-color: @transparent;
+    color: @fg;
+}
+
+.modules-left {
+    margin-left: 8px;
+}
+
+.modules-right {
+    margin-right: 8px;
+}
+
+/* Standard module containers */
+
+#custom-power,
+#custom-caffeine,
+#custom-notifications,
+#custom-status,
+#custom-power-profile,
+#tray,
+#network,
+#pulseaudio,
+#battery,
+#clock,
+#cpu,
+#memory,
+#custom-gpu,
+#custom-cpu-fan,
+#custom-gpu-fan,
+#bluetooth,
+#backlight {
+    min-width: 12px;
+    margin: 2px;
+    padding: 0 10px;
+    color: @fg;
+    background-color: @bg;
+    border: 2px solid @border-active;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,1);
+}
+
+/* Icon-only modules */
+
+#custom-power,
+#custom-caffeine,
+#custom-power-profile,
+#network,
+#pulseaudio.output {
+    min-width: 14px;
+    padding: 0 10px;
+}
+
+/* Consistent hover effects */
+
+#custom-power:hover,
+#custom-caffeine:hover,
+#custom-notifications:hover,
+#custom-status:hover,
+#custom-power-profile:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover {
+    background-color: @hover-bg;
+    color: @fg2;
+}
+
+/* Workspaces */
+
+#workspaces {
+    margin: 2px;
+    padding: 0 6px;
+    background-color: @workspace-bg;
+    border: 2px solid @border-active;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,1);
+}
+
+#workspaces button {
+    min-width: 14px;
+    padding: 0 5px;
+    margin: 0 2px;
+    color: #aaaaaa;
+    font-size: 11px;
+    background: transparent;
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+#workspaces button.empty {
+    color: #777777;
+}
+
+#workspaces button.active,
+#workspaces button.empty.active {
+    color: #ffffff;
+    background-color: #444444;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background-color: #444444;
+}
+
+/* Media control group */
+
+#custom-media-prev,
+#custom-media-play,
+#custom-media-next,
+#mpris {
+    margin: 2px 0;
+    padding: 0 7px;
+    color: @fg;
+    background-color: @bg;
+    border-top: 2px solid @border-active;
+    border-bottom: 2px solid @border-active;
+}
+
+#custom-media-prev {
+    margin-left: 2px;
+    border-left: 2px solid @border-active;
+    border-radius: 4px 0 0 4px;
+}
+
+#mpris {
+    margin-right: 2px;
+    padding-right: 10px;
+    border-right: 2px solid @border-active;
+    border-radius: 0 4px 4px 0;
+}
+
+#custom-media-prev:hover,
+#custom-media-play:hover,
+#custom-media-next:hover,
+#mpris:hover {
+    background-color: @hover-bg;
+    color: @fg2;
+}
+
+/* Clock */
+
+#clock {
+    padding: 0 12px;
+    font-size: 11px;
+}
+
+/* Audio */
+
+#pulseaudio.volume {
+    padding: 0 8px;
+}
+
+#pulseaudio.volume.muted {
+    color: #777777;
+}
+
+/* System tray */
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* Battery */
+
+#battery.warning {
+    color: #aaaaaa;
+}
+
+#battery.critical:not(.charging) {
+    color: #ffffff;
+    animation-name: battery-blink;
+    animation-duration: 0.8s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes battery-blink {
+    to {
+        color: #777777;
+    }
+}
+
+/* Tooltips */
+
+tooltip {
+    padding: 4px;
+    background-color: @bg;
+    border: 2px solid @border-active;
+    border-radius: 4px;
+}
+
+tooltip label {
+    color: @fg2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hidden {
+    opacity: 0;
+}

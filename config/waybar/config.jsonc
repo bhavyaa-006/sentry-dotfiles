@@ -1,0 +1,317 @@
+{
+    "exclusive": true,
+    "reload_style_on_change": true,
+    "position": "top",
+    "spacing": 0,
+    "height": 27,
+    "margin-top": 2,
+    "modules-left": [
+        "custom/power",
+        "hyprland/workspaces",
+        "custom/caffeine",
+        "custom/media-prev",
+        "custom/media-play",
+        "custom/media-next",
+        "mpris",
+        "pulseaudio#volume"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/notifications",
+        "custom/power-profile",
+        "tray",
+        "network",
+        "pulseaudio#output",
+        "custom/status",
+        "battery"
+    ],
+    "hyprland/workspaces": {
+        "on-click": "activate",
+        "format": "{name}",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": []
+        }
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "\udb81\udeca",
+            "deactivated": "\udb83\udfab"
+        }
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "tooltip": true,
+        "format-icons": {
+            "performance": "\udb81\udcc5",
+            "balanced": "\udb83\udf85",
+            "power-saver": "\udb80\udf2a"
+        },
+        "on-click": "/home/sentry/.config/waybar/scripts/power-profile-menu.sh"
+    },
+    "cpu": {
+        "interval": 10,
+        "format": "\uf2db  {usage}%",
+        "on-click": "env LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 alacritty -e btop"
+    },
+    "memory": {
+        "interval": 2,
+        "format": "\ue266  {used:0.1f}G",
+        "on-click": "env LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 alacritty -e btop"
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}",
+        "tooltip-format": "{percent}%",
+        "format-icons": [
+            "\ue3d5",
+            "\ue3d6",
+            "\ue3d7",
+            "\ue3d8",
+            "\ue3d9",
+            "\ue3da",
+            "\ue3db",
+            "\ue3dc",
+            "\ue3dd",
+            "\ue3de",
+            "\ue3df",
+            "\ue3e0",
+            "\ue3e1",
+            "\ue3e2",
+            "\ue3e3"
+        ]
+    },
+    "clock": {
+        "format": "{:%H:%M:%S}",
+        "format-alt": "{:%H:%M:%S %d/%m/%Y}",
+        "tooltip-format": "<span>{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "on-click-right": "mode",
+            "format": {
+                "month": "<span color='#ffead3'><b>{}</b></span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6699'><b>{}</b></span>"
+            }
+        },
+        "interval": 1
+    },
+    "network": {
+        "format-icons": [
+            "\udb82\udd2f",
+            "\udb82\udd1f",
+            "\udb82\udd22",
+            "\udb82\udd25",
+            "\udb82\udd28"
+        ],
+        "format": "{icon}",
+        "format-wifi": "{icon}",
+        "format-ethernet": "\udb80\ude00",
+        "format-disconnected": "\udb82\udd2e",
+        "tooltip-format-wifi": "{essid} ({frequency} GHz)\n\u21e3{bandwidthDownBytes}  \u21e1{bandwidthUpBytes}",
+        "tooltip-format-ethernet": "\u21e3{bandwidthDownBytes}  \u21e1{bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 3,
+        "spacing": 1,
+        "on-click": "env LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 networkmanager_dmenu",
+        "on-click-right": "nm-connection-editor"
+    },
+    "battery": {
+        "format": "{capacity}% {icon}",
+        "format-discharging": "{capacity}% {icon}",
+        "format-charging": "{capacity}% {icon}",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-icons": {
+            "charging": [
+                "\udb82\udc9c",
+                "\udb80\udc86",
+                "\udb80\udc87",
+                "\udb80\udc88",
+                "\udb82\udc9d",
+                "\udb80\udc89",
+                "\udb82\udc9e",
+                "\udb80\udc8a",
+                "\udb80\udc8b",
+                "\udb80\udc85"
+            ],
+            "default": [
+                "\udb80\udc7a",
+                "\udb80\udc7b",
+                "\udb80\udc7c",
+                "\udb80\udc7d",
+                "\udb80\udc7e",
+                "\udb80\udc7f",
+                "\udb80\udc80",
+                "\udb80\udc81",
+                "\udb80\udc82",
+                "\udb80\udc79"
+            ]
+        },
+        "format-full": "\udb80\udc85 {capacity}%",
+        "tooltip-format-discharging": "{timeTo}",
+        "tooltip-format-charging": "{timeTo}",
+        "interval": 5,
+        "states": {
+            "warning": 20,
+            "critical": 10
+        }
+    },
+    "bluetooth": {
+        "format": "\uf294",
+        "format-disabled": "\udb80\udcb2",
+        "format-connected": "\udb80\udcb1",
+        "tooltip-format": "Devices connected: {num_connections}"
+    },
+    "pulseaudio#input": {
+        "format-source": "\uf130",
+        "format-source-muted": "\uf131 ",
+        "format": "{format_source}",
+        "tooltip-format": "{format_source} {source_volume}%",
+        "scroll-step": 1,
+        "smooth-scrolling-threshold": 1,
+        "max-volume": 100,
+        "on-click-right": "pamixer -t",
+        "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +1%",
+        "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -1%"
+    },
+    "pulseaudio#output": {
+        "format": "{icon}",
+        "tooltip-format": "{icon}  {volume}%",
+        "format-muted": "\uf026 off",
+        "format-icons": {
+            "default": [
+                "\uf025"
+            ]
+        },
+        "max-volume": 100,
+        "scroll-step": 2,
+        "smooth-scrolling-threshold": 1,
+        "on-click-right": "pavucontrol",
+        "on-click": "/home/sentry/.config/waybar/scripts/audio-output.sh"
+    },
+    "mpris": {
+        "format": "{artist} - {title}",
+        "format-paused": "{artist} - {title}",
+        "format-stopped": "",
+        "max-length": 35,
+        "interval": 1,
+        "tooltip-format": "{artist} - {title}",
+        "on-click": "playerctl play-pause"
+    },
+    "group/tray-expander": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 600,
+            "children-class": "tray-group-item"
+        },
+        "modules": [
+            "custom/expand-icon",
+            "tray",
+            "bluetooth",
+            "backlight"
+        ]
+    },
+    "tray": {
+        "icon-size": 11,
+        "spacing": 5,
+        "cursor": true,
+        "show-passive-items": true
+    },
+    "custom/caffeine": {
+        "exec": "~/.config/waybar/scripts/caffeine.sh",
+        "on-click": "~/.config/waybar/scripts/caffeine.sh toggle",
+        "return-type": "json",
+        "interval": 1
+    },
+    "custom/power": {
+        "format": "\u23fb",
+        "tooltip-format": "Power Menu",
+        "on-click": "/home/sentry/.config/waybar/scripts/power-menu.sh"
+    },
+    "custom/gpu": {
+        "exec": "/home/sentry/.config/waybar/scripts/gpu-usage.sh",
+        "format": "\udb82\udcae {}",
+        "interval": 2,
+        "tooltip-format": "NVIDIA RTX 3050 Utilization",
+        "on-click": "env LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 alacritty -e btop"
+    },
+    "custom/cpu-fan": {
+        "exec": "/home/sentry/.config/waybar/scripts/fan-speed.sh 1",
+        "format": "\udb80\ude10 CPU {}",
+        "interval": 2,
+        "tooltip-format": "CPU Fan Speed"
+    },
+    "custom/gpu-fan": {
+        "exec": "/home/sentry/.config/waybar/scripts/fan-speed.sh 2",
+        "format": "\udb80\ude10 GPU {}",
+        "interval": 2,
+        "tooltip-format": "GPU Fan Speed"
+    },
+    "custom/media-prev": {
+        "format": "\udb81\udcae",
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+    "custom/media-play": {
+        "exec": "/home/sentry/.config/waybar/scripts/media-status.sh",
+        "interval": 1,
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
+    "custom/media-next": {
+        "format": "\udb81\udcad",
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+    "pulseaudio#volume": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\udb81\udf5f Muted",
+        "format-icons": [
+            "\udb81\udd7f",
+            "\udb81\udd80",
+            "\udb81\udd7e"
+        ],
+        "scroll-step": 5,
+        "max-volume": 100,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip-format": "Volume: {volume}%"
+    },
+    "custom/status": {
+        "format": "\udb81\udcc5  Status",
+        "tooltip": false,
+        "on-click": "python3 ~/.config/waybar/scripts/status.py",
+        "on-click-right": "alacritty -e env LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 btop"
+    },
+    "custom/notifications": {
+        "format": "\udb80\udc9a {}",
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "on-click": "swaync-client -t",
+        "on-click-right": "swaync-client -d",
+        "escape": true,
+        "tooltip": true
+    },
+    "custom/power-profile": {
+        "exec": "/home/sentry/.config/waybar/scripts/power-profile-status.sh",
+        "return-type": "json",
+        "interval": 2,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "/home/sentry/.config/waybar/scripts/power-profile-menu.sh"
+    }
+}

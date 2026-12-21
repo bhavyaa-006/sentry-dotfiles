@@ -1,0 +1,86 @@
+* {
+    font: "JetBrainsMono Nerd Font 11";
+
+    bg:          #222222;
+    bg-dark:     #181818;
+    bg-selected: #3b3b3b;
+    fg:          #cccccc;
+    fg-active:   #ffffff;
+    fg-muted:    #888888;
+    border-col:  #555555;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 480px;
+    location: center;
+    anchor: center;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 12px;
+    background-color: @bg;
+    padding: 14px;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-dark;
+    border-radius: 7px;
+    padding: 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @fg-muted;
+}
+
+entry {
+    placeholder: "Search...";
+    placeholder-color: @fg-muted;
+    text-color: @fg-active;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    padding: 10px;
+    spacing: 12px;
+    border-radius: 6px;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @bg-selected;
+    text-color: @fg-active;
+}
+
+element-icon {
+    size: 22px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

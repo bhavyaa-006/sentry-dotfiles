@@ -1,0 +1,4 @@
+hyprmod
+networkmanager-dmenu-git
+papirus-folders
+sigye

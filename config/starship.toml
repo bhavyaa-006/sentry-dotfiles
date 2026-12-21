@@ -1,0 +1,54 @@
+add_newline = true
+command_timeout = 1000
+
+format = """
+$status\
+[](fg:#dddddd bg:#555555)\
+$username\
+[](fg:#555555 bg:#383838)\
+$directory\
+[](fg:#383838 bg:#484848)\
+$git_branch\
+$git_status\
+[](fg:#484848 bg:#252525)\
+$time\
+[](fg:#252525)\
+$line_break\
+$character"""
+
+[status]
+disabled = false
+symbol = "✗"
+success_symbol = "✓"
+format = "[ $symbol ](bold fg:#111111 bg:#dddddd)"
+
+[username]
+show_always = true
+style_user = "bold fg:#ffffff bg:#555555"
+style_root = "bold fg:#ffffff bg:#555555"
+format = "[ 󰀄 $user ]($style)"
+
+[directory]
+style = "bold fg:#dddddd bg:#383838"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+symbol = " "
+style = "fg:#dddddd bg:#484848"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "fg:#aaaaaa bg:#484848"
+format = "[$all_status$ahead_behind ]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:#cccccc bg:#252525"
+format = "[ 󰥔 $time ]($style)"
+
+[character]
+success_symbol = "[❯](bold #dddddd)"
+error_symbol = "[❯](bold #dddddd)"

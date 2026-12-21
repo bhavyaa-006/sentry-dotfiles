@@ -1,0 +1,92 @@
+{
+    "logo": {
+        "type": "chafa",
+        "source": "/home/sentry/.config/fastfetch/logo.png",
+        "width": 32,
+        "height": 18,
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 4
+        }
+    },
+    "display": {
+        "separator": " : ",
+        "color": {
+            "keys": "white",
+            "output": "white",
+            "separator": "white"
+        },
+        "key": {
+            "width": 16
+        }
+    },
+    "modules": [
+        "break",
+        {
+            "type": "custom",
+            "format": "  󰋜 : I am ..."
+        },
+        {
+            "type": "custom",
+            "format": "┌────────────────────────────────────────────────────┐"
+        },
+        {
+            "type": "os",
+            "key": "  󰣇 OS"
+        },
+        {
+            "type": "kernel",
+            "key": "  󰒋 Kernel"
+        },
+        {
+            "type": "wm",
+            "key": "  󰖯 WM"
+        },
+        {
+            "type": "custom",
+            "format": "└────────────────────────────────────────────────────┘"
+        },
+        "break",
+        {
+            "type": "title",
+            "format": "  󰀄 : {user-name} @ {host-name}"
+        },
+        {
+            "type": "custom",
+            "format": "┌────────────────────────────────────────────────────┐"
+        },
+        {
+            "type": "cpu",
+            "key": "  󰻠 CPU",
+            "format": "Intel Core i5-11260H"
+        },
+        {
+            "type": "gpu",
+            "key": "  󰢮 GPU"
+        },
+        {
+            "type": "memory",
+            "key": "  󰍛 RAM"
+        },
+        {
+            "type": "disk",
+            "key": "  󰋊 Disk",
+            "folders": "/"
+        },
+        {
+            "type": "command",
+            "key": "  󰃭 Age",
+            "text": "echo $(( ($(date +%s) - $(stat -c %W /etc/machine-id)) / 86400 )) days"
+        },
+        {
+            "type": "custom",
+            "format": "└────────────────────────────────────────────────────┘"
+        },
+        {
+            "type": "custom",
+            "format": "  ● ● ● ● ● ● ● ●"
+        },
+        "break"
+    ]
+}
