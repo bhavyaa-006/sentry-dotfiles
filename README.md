@@ -48,6 +48,18 @@ Rofi presents applications in a compact, dark search panel with subtle borders, 
 </tr>
 </table>
 
+### The file manager
+
+<div align="center">
+
+<img src="screenshots/thunar.webp" alt="Transparent Thunar file manager with gray Papirus folder icons over the mountain wallpaper" width="100%">
+
+<sub>THUNAR &nbsp; — &nbsp; 80% OPACITY · GRAY ICONS · SENTRY GTK</sub>
+
+</div>
+
+A restrained file browser with a translucent charcoal surface, gray selection highlights and monochrome Papirus folder icons. It keeps the wallpaper visible without sacrificing legibility.
+
 ### The details
 
 | | |
