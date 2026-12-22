@@ -62,6 +62,14 @@ A restrained file browser with a translucent charcoal surface, gray selection hi
 
 ### NowPlaying
 
+<div align="center">
+
+<img src="screenshots/nowplaying.webp" alt="Early Sentry NowPlaying terminal controller showing Killer Queen by Queen" width="85%">
+
+<sub>NOW PLAYING &nbsp; — &nbsp; EARLY DEVELOPMENT SCREENSHOT (V1); THE CURRENT V2.2 INTERFACE REMOVES THE COLOR TOGGLE AND USES FULL-COLOR ARTWORK</sub>
+
+</div>
+
 Sentry's own lightweight Spotify controller runs inside Alacritty, pairing the desktop's charcoal interface with full-color album covers. It connects to the existing Spotify client over MPRIS, so no API tokens or second streaming client are needed.
 
 <kbd>Alt</kbd> + <kbd>P</kbd> opens NowPlaying. The current version includes asynchronous playback commands, a live progress bar and player volume, true-color terminal album art, and optional native Kitty graphics.
