@@ -64,9 +64,9 @@ A restrained file browser with a translucent charcoal surface, gray selection hi
 
 <div align="center">
 
-<img src="screenshots/nowplaying.webp" alt="Early Sentry NowPlaying terminal controller showing Killer Queen by Queen" width="85%">
+<img src="screenshots/nowplaying.webp" alt="Sentry NowPlaying v2.2 showing Mayonaka no Door by Miki Matsubara and Spotify volume at 75 percent" width="454">
 
-<sub>NOW PLAYING &nbsp; — &nbsp; EARLY DEVELOPMENT SCREENSHOT (V1); THE CURRENT V2.2 INTERFACE REMOVES THE COLOR TOGGLE AND USES FULL-COLOR ARTWORK</sub>
+<sub>NOW PLAYING &nbsp; — &nbsp; V2.2 · FULL-COLOR ALBUM ART · LIVE PROGRESS · VOLUME CONTROL</sub>
 
 </div>
 
