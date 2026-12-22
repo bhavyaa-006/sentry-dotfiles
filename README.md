@@ -60,6 +60,21 @@ Rofi presents applications in a compact, dark search panel with subtle borders, 
 
 A restrained file browser with a translucent charcoal surface, gray selection highlights and monochrome Papirus folder icons. It keeps the wallpaper visible without sacrificing legibility.
 
+### NowPlaying
+
+Sentry's own lightweight Spotify controller runs inside Alacritty, pairing the desktop's charcoal interface with full-color album covers. It connects to the existing Spotify client over MPRIS, so no API tokens or second streaming client are needed.
+
+<kbd>Alt</kbd> + <kbd>P</kbd> opens NowPlaying. The current version includes asynchronous playback commands, a live progress bar and player volume, true-color terminal album art, and optional native Kitty graphics.
+
+| Control | Key |
+| :--- | :--- |
+| Play / pause | <kbd>Space</kbd> |
+| Previous / next track | <kbd>←</kbd> / <kbd>→</kbd> |
+| Raise / lower Spotify volume by 5 percentage points | <kbd>↑</kbd> / <kbd>↓</kbd> |
+| Quit (keeps Spotify playing) | <kbd>Q</kbd> |
+
+The [source](local/bin/nowplaying) and [standalone installation guide](docs/nowplaying.md) are included in this repository.
+
 ### The details
 
 | | |
@@ -68,6 +83,7 @@ A restrained file browser with a translucent charcoal surface, gray selection hi
 | **Waybar** | Compact monochrome modules, a 24-hour clock with live seconds, notifications, media controls, battery and system tray. |
 | **System controls** | Rofi-based power menu, performance profiles, network selection and audio-output switching. Caffeine keeps the system awake on demand. |
 | **Hardware monitoring** | CPU and GPU utilization, RAM usage, temperatures and fan speeds in one status menu; right-click to open btop. |
+| **Media controller** | Sentry NowPlaying v2.2 with color album covers, progress, playback and volume controls. |
 | **Terminal** | Alacritty at 80% opacity, Fish and a Powerline-style Starship prompt with success and failure indicators. Custom Fastfetch layout and monochrome btop. |
 | **Workflow** | Neovim / LazyVim with a Zen dashboard, Thunar with a dark GTK theme, and keyboard-driven access to development and media tools. |
 | **Wallpaper** | A shuffled slideshow from `~/Pictures/Wallpapers`, changing every ten minutes or on demand. |
@@ -84,6 +100,7 @@ A restrained file browser with a translucent charcoal surface, gray selection hi
 | Status bar | Waybar | [waybar/](config/waybar/) |
 | Launcher | Rofi | [rofi/](config/rofi/) |
 | Terminal | Alacritty | [alacritty/](config/alacritty/) |
+| Media controller | Sentry NowPlaying | [nowplaying](local/bin/nowplaying) |
 | Shell | Fish | [fish/](config/fish/) |
 | Prompt | Starship | [starship.toml](config/starship.toml) |
 | Editor | Neovim / LazyVim | [nvim/](config/nvim/) |
@@ -141,6 +158,7 @@ The desktop is driven by **Alt** for everyday actions and **Super** for workspac
 | Codex | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | Next wallpaper | <kbd>Alt</kbd> + <kbd>N</kbd> |
 | Spotify | <kbd>Alt</kbd> + <kbd>S</kbd> | Switch workspace | <kbd>Super</kbd> + <kbd>1–0</kbd> |
 | Sigye | <kbd>Alt</kbd> + <kbd>K</kbd> | Move window to workspace | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>1–0</kbd> |
+| NowPlaying | <kbd>Alt</kbd> + <kbd>P</kbd> | — | — |
 
 | Screenshots | Shortcut |
 | :--- | :--- |
@@ -167,7 +185,10 @@ sentry-dotfiles/
 │   ├── Thunar/           # File manager
 │   ├── gtk-3.0/          # GTK preferences
 │   └── networkmanager-dmenu/
+├── local/bin/            # Sentry NowPlaying executable
 ├── local/share/themes/   # Custom Sentry GTK theme
+├── docs/                 # Standalone application guides
+├── tests/                # NowPlaying tests
 ├── wallpapers/           # Slideshow collection
 ├── screenshots/          # Desktop showcase
 ├── packages.txt          # Curated dependencies
@@ -205,7 +226,7 @@ cd sentry-dotfiles
 bash install.sh
 ```
 
-The script prompts for confirmation, backs up existing configuration under `~/.local/state/sentry-backups/<timestamp>/`, offers to install available repository packages, then merges the saved configuration, theme and wallpaper files. It does not automatically reboot or reload the compositor.
+The script prompts for confirmation, backs up existing configuration under `~/.local/state/sentry-backups/<timestamp>/`, offers to install available repository packages, then merges the saved configuration, theme and wallpaper files and installs NowPlaying to `~/.local/bin/nowplaying`. It does not automatically reboot or reload the compositor.
 
 Install any missing AUR packages or optional applications separately. The original [explicit](packages-explicit.txt) and [foreign](packages-foreign.txt) package lists are references, not mandatory installation manifests.
 

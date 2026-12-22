@@ -27,6 +27,8 @@ slurp
 swappy
 wl-clipboard
 playerctl
+python
+python-pillow
 brightnessctl
 pavucontrol
 network-manager-applet

@@ -400,6 +400,7 @@ hl.bind("PRINT", hl.dsp.exec_cmd([[grim - | wl-copy --type image/png]]))
 hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd([[grim "$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"]]))
 
 hl.bind("ALT + S", hl.dsp.exec_cmd("spotify-launcher"))
+hl.bind("ALT + P", hl.dsp.exec_cmd("alacritty --class sentry-nowplaying -e ~/.local/bin/nowplaying"))
 
 
 

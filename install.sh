@@ -55,7 +55,18 @@ for source in "$ROOT/config/"*; do
     echo "Restored: $name"
 done
 
-mkdir -p "$HOME/.local/share" "$HOME/Pictures/Wallpapers"
+mkdir -p "$HOME/.local/share" "$HOME/Pictures/Wallpapers" "$HOME/.local/bin"
+
+# Install the Sentry NowPlaying controller without replacing other local tools.
+if [[ -f "$ROOT/local/bin/nowplaying" ]]; then
+    target="$HOME/.local/bin/nowplaying"
+    if [[ -e "$target" || -L "$target" ]]; then
+        mkdir -p "$BACKUP/local-bin"
+        cp -a "$target" "$BACKUP/local-bin/"
+    fi
+    install -m 0755 "$ROOT/local/bin/nowplaying" "$target"
+    echo "Restored: $target"
+fi
 
 if [[ -d "$ROOT/local/share/themes" ]]; then
     mkdir -p "$HOME/.local/share/themes"
